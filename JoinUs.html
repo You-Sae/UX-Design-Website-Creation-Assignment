@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Link webpages to icons from front awesome and Google Materials Symbol, and allows Bootstrap to be used for responsive design.
+     It is also linked to a separate CSS file for styling the webpage further. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYP Archery | Join Us!</title>
+    <link href="fontawesome-free-6.7.2-web/css/fontawesome.css" rel="stylesheet" />
+	<link href="fontawesome-free-6.7.2-web/css/brands.css" rel="stylesheet" />
+    <link href="fontawesome-free-6.7.2-web/css/solid.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="Webpage.css"/>
+    <script type="text/javascript">
+        // JavaScript embedded in head element for easier readability, debugging, and allows faster page loading.
+
+        // Function to handle response for when user submits the form
+        function submitForm() {
+            var form = document.getElementById("interestForm");
+            // Reference "https://www.w3schools.com/js/js_validation_api.asp"
+            // Checks validity of form using checkValidity() function (Whether required fields are filled in correctly). Shows an error when fields not filled correctly using reportValidity() function
+            // Prevents form from submitting forms not following required formats or rules.
+            if (form.checkValidity() === false) {
+                form.reportValidity()
+                return;
+            }
+            // Allows user to go back if they accidentally press the submit button
+            var confirmation = confirm("Are you sure you want to submit?")
+            if (confirmation === true) {
+                // Collect data from form into object
+                var dataJoin = {
+                    fullName: document.getElementById('fullName').value,
+                    adminNo: document.getElementById('adminNo').value,
+                    year: document.getElementById('year').value,
+                    PEM: document.getElementById('PEM').value,
+                    personalEmail: document.getElementById('personalEmail').value,
+                    phoneNumb: document.getElementById('phoneNumb').value,
+                    gender: document.querySelector('input[name="gender"]:checked').value, //Used querySelector here as response is in radio format
+                    reason: document.getElementById('reason').value,
+                };
+                // Referenced from "https://www.geeksforgeeks.org/javascript/javascript-sessionstorage/"
+                // Converts dataJoin from object to JSON String format and store the JSON string in the session storage using .setItem() under the key 'joinData'
+                sessionStorage.setItem('joinData', JSON.stringify(dataJoin));
+
+                // Redirect browser to response page after submitting
+                window.location.href = 'JoinForm.html';
+            }
+            else {
+                return;
+            }
+        }
+        
+        // Array of images
+        var imageArray = ["Photos/trainingPhoto1.webp", "Photos/trainingPhoto2.webp", "Photos/trainingPhoto3.webp"];
+
+        var currentIndex = 0; // Start with first image
+
+        function nextImage() {
+            // Check if image index is within range of array length
+            if (currentIndex < imageArray.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // go back to the first image
+            }
+            // Shows next image
+            document.getElementById("mainImage").src = imageArray[currentIndex];;
+        }
+
+        function prevImage() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = imageArray.length - 1; 
+            }
+            // Shows previous image
+            document.getElementById("mainImage").src = imageArray[currentIndex];
+        }
+
+        // Show character count which updates automatically whenever user types into textarea using DOM.
+        function countControl() {
+            var count = document.getElementById("reason").value.length;
+            // selects first element with classname charCount to dynamically change content
+            document.getElementsByClassName("charCount")[0].innerText = "Character Count: "+ count+"/500";
+        }
+    </script>
+</head>
+<body>
+    <header class="row mt-20">
+      <!-- Code for navigation bar for easy navigation between webpages. Used CSS to customise to allow for 
+       unique designs which bootstrap may not offer. Used bootstrap classes to keep webpage responsive and adaptive across devices -->
+        <h1 class="col-md-3">Join Us!</h1>
+        <nav class="col-md-9">
+            <ul>
+                <li><a href="Home.html"><span class="material-symbols-outlined">home</span>Home</a></li>
+                <li><a href="AboutUs.html"><span class="material-symbols-outlined">people</span>About Us</a></li>
+                <li><a href="Events.html"><span class="material-symbols-outlined">event</span>Events</a></li>
+                <li><a href="#" class="current"><span class="material-symbols-outlined">how_to_reg</span>Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container" id="join">
+        <section id="joinInfo">
+        <!-- Call to action key message as well as reasons to join and requirements needed in a list. -->
+            <h2 id="joinHeader">Join NYP Archery Now!  <i class="fa-solid fa-handshake"></i></h2>
+            <div id="slideshowTrainingImage" class="container">
+                <button class="nextPrevButton" onclick="prevImage()">← Previous</button>
+                <img id="mainImage" src="Photos/trainingPhoto1.webp" alt="Archery Training Images" />
+                <button class="nextPrevButton" onclick="nextImage()">Next →</button>
+            </div>
+            <hr>
+            <h2>Why Join? <span class="material-symbols-outlined">diversity_3</span></h2>
+            <ul>
+                <li>Build Physical and Mental Strength</li>
+                <li>Improve Focus and Accuracy</li>
+                <li>Relieve Stress</li>
+                <li>Make New Friends</li>
+                <li>Represent your School and Nation in Renowned Competitions</li>
+            </ul>
+            <h3>What are you waiting for? Fill up the interest form below and join the team now! <span class="material-symbols-outlined">rocket_launch</span></h3>
+            <p> 
+                No experience needed — all Year 1 to Year 3 students are welcome! <br>
+                You will be invited for a trial session and contacted if you are shortlisted. <br>
+                For any queries, you may refer to the FAQ. Feel free to <a href="mailto:archery@nyp.edu.sg">email</a> us or drop us a DM on our <a href="AboutUs.html#socials">socials</a> for more clarification!
+            </p>
+        </section>
+        <section class="container">
+            <!-- Form to indicate interest with a response page when completed. Used bootstrap for consistency and responsiveness among different devices. -->
+            <hr>
+            <h2 class="mb-4">Interest Form <i class="fa-solid fa-file-alt"></i></h2>
+            <form id="interestForm">
+                <div class="row" id="fieldsets">
+                    <div class="col-md-6">
+                        <fieldset class="personalInfo">
+                            <legend><span class="material-symbols-outlined">contacts_product</span>Personal Information</legend>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName">Full Name: <br><input type="text" id="fullName" name="fullName" required placeholder="Bob Lee" /></label>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="adminNo">Admin Number: <br><input type="text" id="adminNo" name="adminNo" required placeholder="253456A" pattern="[A-Za-z0-9]{7}" /></label>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="year">Year (as of AY 2025/2026): <br>
+                                        <select name="year" id="year">
+                                            <option value="PFP" selected>PFP</option>
+                                            <option value="Year 1">Year 1</option>
+                                            <option value="Year 2">Year 2</option>
+                                            <option value="Year 3">Year 3</option>
+                                        </select>
+                                    </label>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="PEM">PEM Group: <br><input type="text" id="PEM" name="PEM" required placeholder="AB2534" pattern="[A-Za-z0-9]{6}" /></label>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="personalEmail">Personal Email: <br><input type="email" id="personalEmail" name="personalEmail" required placeholder="abc@gmail.com" /></label>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phoneNumb">Contact Number: <br><input type="tel" id="phoneNumb" name="phoneNumb" placeholder="8 digits telephone no." pattern="\d{8}" required /></label>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Gender:</label>
+                                        <label for="male"><input type="radio" id="male" name="gender" value="Male" required />Male</label>
+                                        <label for="female"><input type="radio" id="female" name="gender" value="Female" required />Female</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="message">
+                            <legend><span class="material-symbols-outlined">edit_note</span>A Little About Yourself: <br></legend>
+                            <!-- Only allow maximum numbe of characters using maxlength attribute, use JavaScript to show current Character count-->
+                            <textarea for="reason" id="reason" name="reason" required placeholder="Why Join? Background Experience (if any)." maxlength="500" oninput="countControl()" ></textarea>
+                            <p class="charCount">Character Count: 0 /500</p>
+                            <br>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row mt-7">
+                    <!-- Clear and Submit buttons gives user full control of the forms they submit -->
+                    <div class="col-auto">
+                        <!-- Use button to submit form manually so that javascript can process the form without page reloading automatically even before javascript codes are executed.  -->
+                        <input type="button" value="Join Now!" class="submit" onclick="submitForm()">
+                    </div>
+                    <div class="col-auto">
+                        <input type="reset" value="Clear" class="clearButton">
+                    </div>
+                </div>
+            </form>
+        </section>
+        <section class="container">
+            <!-- List of questions user might have before joining the CCA and answers to them in dropdown using Bootstrap. -->
+            <hr>
+            <h2>Frequently Asked Questions (FAQ): <span class="material-symbols-outlined">live_help</span></h2> 
+            <!-- Reference: https://bootstrapexamples.com/playground/fork/accordion-faq-section
+             Used website to understand how to make, using Bootstrap, responsive FAQ sections layout and structure where there is a drop down answer for each question
+             ARIA helps screen readers understand which question is linked to which answer and help toggle them -->
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <!-- Question button 'qnOne' controls the collapsible content 'ansOne'. Initially collapsed, toggles to expand/ collapse div with id 'ansOne' when clicked -->
+                    <h2 class="accordion-header" id="qnOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ansOne" aria-expanded="false" aria-controls="ansOne">
+                            Who can Join?
+                        </button>
+                    </h2>
+                    <!-- Answer with id 'ansOne' labelled by 'qnOne'. Initially collapsed. data-bs-parent closes this collapsable when another collapsable is expanded
+                     'aria-labelledby' helps screen readers connect questions and corresponding answers, improves accessibility -->
+                    <div id="ansOne" class="accordion-collapse collapse" aria-labelledby="qnOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Any NYP Student! PFP to Year 3, Male or Female, With or Without Experience.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="qnTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ansTwo" aria-expanded="false" aria-controls="ansTwo">
+                            Do I need to buy any equipments?
+                        </button>
+                    </h2>
+                    <div id="ansTwo" class="accordion-collapse collapse" aria-labelledby="qnTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            No. The equipments including safety gear will be borrowed to you to use during the duration of our trainings and competitions. However, you may buy and use your own equipments if you prefer to! Do make sure the equipments meet the standard and are within the rules.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="qnThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ansThree" aria-expanded="false" aria-controls="ansThree">
+                            How much do I have to pay?
+                        </button>
+                    </h2>
+                    <div id="ansThree" class="accordion-collapse collapse" aria-labelledby="qnThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            No fees or payments are required as it is funded by the school.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p id="otherQuestions">If you have any other burning questions, feel free to head over to our feedback form (<a href="AboutUs.html#welfareEngagement">here</a>), 
+                email us (<a href="mailto:archery@nyp.edu.sg">email</a>) or reach out on our socials (<a href="AboutUs.html#socials">here</a>)!</p>
+        </section>
+        <br>
+    </main>
+    <footer class="row">
+        <hr>
+        <!-- Gives user full control, allows them to go back to top without scrolling up. -->
+        <p class="col-md-2" id="gotop"><a href="#top">Back to top!</a></p>
+        <!-- Easily navigate to other webpages at the bottom of each web page. -->
+        <nav class="col-md-9">
+            <ul>
+                <li><span class="material-symbols-outlined">home</span><a href="Home.html">Home</a></li>
+                <li><span class="material-symbols-outlined">people</span><a href="AboutUs.html">About Us</a></li>
+                <li><span class="material-symbols-outlined">event</span><a href="Events.html">Events</a></li>
+                <li><span class="material-symbols-outlined">how_to_reg</span><a href="#" class="current">Join Us</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>
+
